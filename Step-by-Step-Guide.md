@@ -152,3 +152,11 @@ examples
 | |____App.vue
 | |____index.js
 ```
+
+### Commands
+
+| Command | Description |
+| - | - |
+| `yarn build` | Builds your project for production usage |
+| `yarn example:generic` | Runs the `examples/generic` application on `http://localhost:4000` |
+| `yarn storybook` | Runs storybook stories on `http://localhost:{a free port}` |
