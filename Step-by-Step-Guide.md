@@ -1,4 +1,8 @@
-## 1. Create and enter the plugin directory
+## Creating Package and Plugin Structure
+
+This section is about creating the plugin folder and getting ready to create your awesome plugin.
+
+### 1. Create and enter the plugin directory
 
 Let's create a **todolist** plugin. Why not?
 ```
@@ -6,7 +10,7 @@ mkdir my-todolist-plugin
 cd my-todolist-plugin
 ```
 
-## 2. Clone `vue-plugin-boilerplate` into your plugin
+### 2. Clone `vue-plugin-boilerplate` into your plugin
 
 ```
 git clone https://github.com/f/vue-plugin-boilerplate.git .
@@ -14,7 +18,7 @@ git clone https://github.com/f/vue-plugin-boilerplate.git .
 
 This will clone the boilerplate code into your directory. But wait, we have a small work to start working on it.
 
-## 3. Run `press`.
+### 3. Run `press`.
 
 There's a command called `press` inside the directory, it simply prepares your plugin.
 
@@ -24,7 +28,7 @@ There's a command called `press` inside the directory, it simply prepares your p
 
 It will ask some questions about your plugin.
 
-## 4. The plugin name
+### 4. The plugin name
 
 ```
 Your plugin name? (with dahshes like vue-plugin-boilerplate):
@@ -36,7 +40,7 @@ You should enter a single name or multiple names with dashes. The `vue-` prefix 
 Your plugin name? (with dahshes like vue-plugin-boilerplate): vue-todo
 ```
 
-## 5. The class name
+### 5. The class name
 
 ```
 Your plugin class name? (pascal case like VuePlugin):
@@ -48,7 +52,7 @@ Now you'll be prompted for the **class name** it will create. This **must be** i
 Your plugin class name? (pascal case like VuePlugin): VueTodo
 ```
 
-## 6. The class name
+### 6. The class name
 
 ```
 Your plugin options name? (like "yourPlugin" to be used as new Vue({ yourPlugin: {...} }))
@@ -71,7 +75,7 @@ Looks cool, right? Writing **`todo`**:
 Your plugin options name? (like "yourPlugin" to be used as new Vue({ yourPlugin: {...} }))
 ```
 
-## 7. The accessor name
+### 7. The accessor name
 
 ```
 Your plugin accesor name? (like "helloWorld" to be used as this.$helloWorld):
@@ -127,4 +131,24 @@ Pressing created some leftovers. You can run following commands to remove them n
   rm -f ./press
   git init
   yarn install
+```
+
+## Development of the Plugin
+
+Now we have a plugin folder structure, **only the important files were shown below**:
+
+```
+package.json
+src
+|____types
+| |____index.d.ts             # Type definitions for TypeScript
+|____utils.js                 # Some utility functions for your plugin
+|____vue-todo-component.vue   # A sample Custom Component, you can remove it if you don't want to provide one.
+|____vue-todo.js              # The main file of your plugin.
+.storybook
+|____stories.js               # Your plugin's Storybook stories.
+examples
+|____generic                  # An example folder for your plugin, you can duplicate
+| |____App.vue
+| |____index.js
 ```
