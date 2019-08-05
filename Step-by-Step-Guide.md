@@ -2,18 +2,13 @@
 
 This section is about creating the plugin folder and getting ready to create your awesome plugin.
 
-### 1. Create and enter the plugin directory
+### 1. Clone `vue-plugin-boilerplate` as a starter for your plugin
 
 Let's create a **todolist** plugin. Why not?
+
 ```
-mkdir my-todolist-plugin
+git clone --depth 1 https://github.com/f/vue-plugin-boilerplate.git my-todolist-plugin
 cd my-todolist-plugin
-```
-
-### 2. Clone `vue-plugin-boilerplate` into your plugin
-
-```
-git clone --depth 1 https://github.com/f/vue-plugin-boilerplate.git .
 ```
 
 This will clone the boilerplate code into your directory. But wait, we have a small work to start working on it.
