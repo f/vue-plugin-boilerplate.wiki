@@ -1,4 +1,4 @@
-If you don't created a package yet, please read the **[creating a package](../Creating-a-Vue-Plugin)** page.
+If you don't created a package yet, please read the **[creating a Vue Plugin](./Creating-a-Vue-Plugin)** page.
 
 ## Development of the Plugin
 
