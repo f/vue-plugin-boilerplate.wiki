@@ -163,10 +163,13 @@ This is the main file of your plugin, this has some preset abilities like instal
 You can see all the file by opening it but we'll focus on the following part of the file:
 
 ```js
+import VueTodoComponent from './vue-todo-component.vue';
+
+export default class VueTodo {
   constructor(options = {}) {
     const defaults = {
       // This is your plugin's options. It will be accessible with this.options
-      accessorName: '$myPlugin'
+      accessorName: '$todo'
     };
     this.options = { ...defaults, ...options };
   }
@@ -182,7 +185,7 @@ You can see all the file by opening it but we'll focus on the following part of 
     // You can use `this.options` property to access options.
 
     // Delete this line if your plug-in doesn't provide any components
-    Vue.component('VuePlugin', VuePluginComponent);
+    Vue.component('VueTodo', VueTodoComponent);
 
     // Vue.directive('your-custom-directive', customDirective);
 
