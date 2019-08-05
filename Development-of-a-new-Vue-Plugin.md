@@ -1,3 +1,5 @@
+If you don't created a package yet, please read the **[creating a package](../Creating-a-Vue-Plugin)** page.
+
 ## Development of the Plugin
 
 Now we have a plugin folder structure, **only the important files were shown below**:
