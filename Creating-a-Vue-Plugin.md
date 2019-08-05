@@ -1,3 +1,5 @@
+[[Skip to **Development of a new Vue Plugin**]](./Development-of-a-new-Vue-Plugin)
+
 ## Creating Package and Plugin Structure
 
 This section is about creating the plugin folder and getting ready to create your awesome plugin.
