@@ -129,3 +129,5 @@ Pressing created some leftovers. You can run following commands to remove them n
   git init
   yarn install
 ```
+
+[[Go to **Development of a new Vue Plugin**]](./Development-of-a-new-Vue-Plugin)
