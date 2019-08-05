@@ -215,6 +215,16 @@ export default class VueTodo {
 
 ### The Skeleton
 
+The code is separated into **5 main parts**:
+
+1. Components
+2. Options
+3. Instance methods/getters
+4. Registrations
+5. Mixins
+
+Since the plugin is based on a class, you can convert it to your own structure.
+
 ```js
 // 1. COMPONENTS
 // Here is the place for your component imports
@@ -275,3 +285,74 @@ export default class VueMyUILibrary {
     /* Other things to do */
   });
 ```
+
+#### 1. Components
+
+You can have many custom components in your plugin. E.g.
+- Building a Vue UI plugin that provides a UI component set,
+- A functional plugin that provides a component that makes some complex things,
+
+You need to import them in your **`vue-plugin.js` (`your-dashed-plugin-name.js`)**
+
+It is a simple import statement:
+```js
+import MyButton from './myButton.vue';
+import MyInput from './myInput.vue';
+```
+
+#### 2. Options
+
+You may need to allow your users customize something on your plugin. E.g.
+- The theme options if you're building an UI plugin,
+- Simple on/off switches.
+
+You need to add some extra keys to `defaults` constant since you can only provide **defaults**. `this.options` will be set by boilerplate.
+
+> Note: `accessorName` is required on the file, you shouldn't remove it. If you remove it please change references. But I don't recommend making it static, plugin users may need to change it.
+
+#### 4. Registrations
+
+If you're providing a `component`, `directive`, **Vuex store** or something needs to be injected into users app, you need to setup your `register` static function.
+
+```js
+static register = (Vue, options, store) => {
+  Vue.component('my-button', MyButton)
+  Vue.component('my-input', MyInput)
+
+  Vue.directive('focus', ...)
+
+  Vue.mixin({ ... })
+};
+```
+
+##### Injecting Vuex stores with `registerVuexStore`
+
+`vue-plugin-boilerplate` has a **`registerVuexStore`** helper that registers a custom store to users' store.
+
+```js
+static register = (Vue, options, store) => {
+  registerVuexStore(store, 'my-awesome-store', {
+    namespaced: true,
+    state: { counter: 0 },
+    getters: {
+      counter: state => state.counter
+    },
+    actions: {...}
+    mutations: {...}
+  })
+};
+```
+
+You can also import these stores from file:
+
+```js
+import vuePluginStore from './vue-plugin-store';
+
+...
+static register = (Vue, options, store) => {
+  registerVuexStore(store, 'my-awesome-store', vuePluginStore)
+};
+...
+```
+
+#### 5. The Mixin
