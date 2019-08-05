@@ -13,7 +13,7 @@ cd my-todolist-plugin
 ### 2. Clone `vue-plugin-boilerplate` into your plugin
 
 ```
-git clone https://github.com/f/vue-plugin-boilerplate.git .
+git clone --depth 1 https://github.com/f/vue-plugin-boilerplate.git .
 ```
 
 This will clone the boilerplate code into your directory. But wait, we have a small work to start working on it.
