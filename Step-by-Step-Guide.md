@@ -160,3 +160,57 @@ examples
 | `yarn build` | Builds your project for production usage |
 | `yarn example:generic` | Runs the `examples/generic` application on `http://localhost:4000` |
 | `yarn storybook` | Runs storybook stories on `http://localhost:{a free port}` |
+
+### `vue-todo.js`
+
+This is the main file of your plugin, this has some preset abilities like installing itself, registering components, directives, Vuex stores, instance variables or some mixins.
+
+You can see all the file by opening it but we'll focus on the following part of the file:
+
+```js
+  constructor(options = {}) {
+    const defaults = {
+      // This is your plugin's options. It will be accessible with this.options
+      accessorName: '$myPlugin'
+    };
+    this.options = { ...defaults, ...options };
+  }
+
+  // Some instance methods that you can access from this.$myPlugin
+  world() {
+    return 'world';
+  }
+
+  static register = (Vue, options, store) => {
+    console.log('Here is the options of the component', options);
+    console.log('Here is the store of the app', store);
+    // You can use `this.options` property to access options.
+
+    // Delete this line if your plug-in doesn't provide any components
+    Vue.component('VuePlugin', VuePluginComponent);
+
+    // Vue.directive('your-custom-directive', customDirective);
+
+    // registerVuexStore(store, 'counterStore', {
+    //   namespaced: true,
+    //   state: { counter: 0 },
+    //   getters: {
+    //     counter: state => state.counter
+    //   },
+    //   actions: {
+    //     increment: ({ commit }) => commit('increment')
+    //   },
+    //   mutations: {
+    //     increment: state => state.counter++
+    //   }
+    // });
+  };
+
+  // Some lifecycle hooks to add on mixin
+  static mixin = () => ({
+    mounted() {
+      console.log('Hey! I am running on every mount, please remove me!');
+      console.log(this.$store);
+    }
+  });
+```
