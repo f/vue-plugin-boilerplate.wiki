@@ -356,3 +356,18 @@ static register = (Vue, options, store) => {
 ```
 
 #### 5. The Mixin
+
+The boilerplate has a `beforeCreate` method to setup Vue instances. You can extend the mixin by using `mixin` static method of the plugin.
+
+```js
+static mixin = () => ({
+  data: () => ({
+    heyIAmAStateOnEveryComponent: true
+  }),
+  methods: {
+    hello() {
+      console.log('I am a method on every component!')
+    }
+  }
+});
+```
