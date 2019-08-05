@@ -212,3 +212,66 @@ export default class VueTodo {
     }
   });
 ```
+
+### The Skeleton
+
+```js
+// 1. COMPONENTS
+// Here is the place for your component imports
+
+import MyButton from './myButton.vue';
+import MyInput from './myInput.vue';
+
+export default class VueMyUILibrary {
+  constructor(options = {}) {
+
+    // 2. OPTIONS
+    const defaults = {
+      // This accessorName is required, you can remove it but you'll need to remove this from
+      // the logic. Most of the time, plugins need an accessor like that.
+      accessorName: '$myUI',
+      
+      // Here is the place for your another options
+    };
+
+    // Setting options with defaults.
+    this.options = { ...defaults, ...options };
+  }
+
+
+  // 3. INSTANCE METHODS
+  // You may want to have some abilities by reaching from the component using `this.$myUI.{method}`.
+  // This may be handy on your plugins.
+  doSomething() {
+    /* */;
+  }
+
+  // 4. REGISTRATIONS
+  // This is a static method to register your:
+  //   - Components
+  //   - Directives
+  //   - Vuex Stores
+  //   - Mixins
+  //   - Global variables/methods.
+  static register = (Vue, options, store) => {
+    // This method is being called with 3 arguments, the Vue instance, the options and the global Vuex store.
+    // You can use `registerVuexStore` utility to register a custom store.
+
+    // e.g. let's register the things we've imported.
+    Vue.component('my-button', MyButton);
+    Vue.component('my-input', MyInput);
+  };
+
+  // 5. THE MIXIN
+  // These will be registered to the components. `Vue.mixin` could be used on `register` but I recommend
+  // using this since it's `beforeCreate` has some required tasks about registering plugin. 
+  static mixin = () => ({
+    data: () => ({
+      heyIAmAStateOnEveryComponent: true
+    }),
+    mounted() {
+      console.log('Hey! I am running on every mount, please remove me!');
+    },
+    /* Other things to do */
+  });
+```
